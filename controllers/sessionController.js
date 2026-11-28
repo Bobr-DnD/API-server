@@ -4,6 +4,7 @@ import { populateSession, populateSessionCharacters, populateSessionEntitiesAndP
 import { sortByTwoFields, sortPerksByTwoFields } from '../utils/filtration.js';
 import { updateCharacterSessionCharacteristic, updateCharacterSessionCurrency } from '../utils/characterHelper.js';
 import { applyPatchOps } from '../utils/patchHelper.js';
+import { toPlayerEnemy } from '../utils/enemyFiltration.js';
 
 export const getSessions = async (request, response) => {
     const sessions = await Session.find();
@@ -28,6 +29,16 @@ export const getSessionById = async (request, response) => {
     }
 
     SortAndTransform(session)
+
+    // The same single endpoint serves admins and players alike - an enemy's
+    // notes and (when hidden) health only ever get stripped here, not by a
+    // separate role-specific route, so every page load/refresh respects it
+    // the same way the live socket broadcast already does.
+    if (request.auth.role !== 'admin') {
+        const payload = session.toObject({ virtuals: true })
+        payload.enemies = payload.enemies.map(toPlayerEnemy)
+        return response.code(200).send(payload)
+    }
 
     return response.code(200).send(session)
 }

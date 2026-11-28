@@ -6,6 +6,7 @@ import multipart from '@fastify/multipart'
 import errorHandler from './plugins/errorHandler.js'
 import authPlugin from './plugins/auth.js'
 import charactersRoute from './routes/characterRouter.js'
+import enemyRouter from './routes/enemyRouter.js'
 import sessionRouter from './routes/sessionRouter.js'
 import commonRouter from './routes/commonRouter.js'
 import filesRouter from './routes/filesRouter.js'
@@ -49,6 +50,7 @@ await fastify.register(multipart, {
 
 // Register routes
 fastify.register(charactersRoute, { prefix: '/character' })
+fastify.register(enemyRouter, { prefix: '/enemy' })
 fastify.register(sessionRouter, { prefix: '/session' })
 
 fastify.register(commonRouter, { prefix: '/entity', model: 'Entity', collection: 'entities' })
