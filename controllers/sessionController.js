@@ -85,7 +85,7 @@ export const createSession = async (request, response) => {
     return response.code(201).send(safeSession)
 }
 
-const SUBDOC_ARRAY_FIELDS = ['entityTypes', 'currencyTypes', 'characteristicsList', 'perkTypes', 'customFields']
+const SUBDOC_ARRAY_FIELDS = ['entityTypes', 'currencyTypes', 'characteristicsList', 'perkTypes', 'customFields', 'sharedFields']
 
 export const updateSession = async (request, response) => {
 
