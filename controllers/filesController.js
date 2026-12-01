@@ -3,7 +3,7 @@ import path from "path";
 import { randomUUID } from "crypto";
 
 const folder = 'images'
-const maxFileSize = 2 * 1024 * 1024;
+const maxFileSize = 3 * 1024 * 1024;
 
 export const uploadFile = async (request, response) => {
 
