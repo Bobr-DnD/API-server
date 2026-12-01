@@ -9,6 +9,12 @@ const LOADOUT_FIELDS = {
     perks: 'perksIds'
 }
 
+// field is the Session/Character/Enemy field name ('entities' or 'perks')
+// the deleted id used to live in - also doubles as the embedded Fight.enemies
+// subfield name, since a fight-embedded enemy copy carries its own
+// independent 'entities'/'perks' ref arrays (not shared with the catalog).
+const FIGHT_ENEMY_FIELDS = ['entities', 'perks']
+
 export async function clearDeletedReferences(id, field) {
     await Session.updateMany(
         { [field]: id },
@@ -26,6 +32,13 @@ export async function clearDeletedReferences(id, field) {
 
     await Character.updateMany({ $or: or }, { $pull: pull })
     await Enemy.updateMany({ [field]: id }, { $pull: { [field]: id } })
+
+    if (FIGHT_ENEMY_FIELDS.includes(field)) {
+        await Fight.updateMany(
+            { [`enemies.${field}`]: id },
+            { $pull: { [`enemies.$[].${field}`]: id } }
+        )
+    }
 }
 
 export async function clearDeletedEffectFromEntities(effectId) {
@@ -41,13 +54,5 @@ export async function clearDeletedCharacterFromFights(characterId) {
     await Fight.updateMany(
         { 'participants.character': characterId },
         { $pull: { participants: { character: characterId } } }
-    )
-}
-
-// Same idea for a deleted Enemy - drop its entry from any fight's board.
-export async function clearDeletedEnemyFromFights(enemyId) {
-    await Fight.updateMany(
-        { 'enemies.enemy': enemyId },
-        { $pull: { enemies: { enemy: enemyId } } }
     )
 }

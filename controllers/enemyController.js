@@ -6,7 +6,6 @@ import { addId, toSessionCharacteristics } from '../utils/characterHelper.js'
 import { populateEnemy } from '../utils/entityPopulator.js'
 import { sortByTwoFields, sortPerksByTwoFields } from '../utils/filtration.js'
 import { applyPatchOps } from '../utils/patchHelper.js'
-import { clearDeletedEnemyFromFights } from '../utils/itemCleanup.js'
 
 export const getEnemies = async (request, response) => {
     const enemies = await Enemy.find({ session: request.auth.sessionId });
@@ -101,8 +100,9 @@ export const deleteEnemy = async (request, response) => {
 
     const enemy = await Enemy.findByIdAndDelete(objectId)
 
+    // Any fight that already has this enemy keeps its own independent copy -
+    // deleting the catalog template doesn't touch those at all.
     await removeItem({ sessionId: enemy.session, id: enemy.id, field: 'enemies' })
-    await clearDeletedEnemyFromFights(enemy.id)
     return response.code(200).send({ status: 'Success', id: enemy.id })
 }
 
