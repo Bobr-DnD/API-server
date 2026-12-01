@@ -6,10 +6,12 @@ import multipart from '@fastify/multipart'
 import errorHandler from './plugins/errorHandler.js'
 import authPlugin from './plugins/auth.js'
 import charactersRoute from './routes/characterRouter.js'
+import enemyRouter from './routes/enemyRouter.js'
 import sessionRouter from './routes/sessionRouter.js'
 import commonRouter from './routes/commonRouter.js'
 import filesRouter from './routes/filesRouter.js'
 import logRouter from './routes/logRouter.js'
+import fightRouter from './routes/fightRouter.js'
 import mongoosePlugin from './plugins/mongoose.js'
 import customLogger from './plugins/logger.js'
 import importExportPlugin from './plugins/importExport/index.js'
@@ -48,6 +50,7 @@ await fastify.register(multipart, {
 
 // Register routes
 fastify.register(charactersRoute, { prefix: '/character' })
+fastify.register(enemyRouter, { prefix: '/enemy' })
 fastify.register(sessionRouter, { prefix: '/session' })
 
 fastify.register(commonRouter, { prefix: '/entity', model: 'Entity', collection: 'entities' })
@@ -56,6 +59,7 @@ fastify.register(commonRouter, { prefix: '/perk', model: 'Perk', collection: 'pe
 fastify.register(filesRouter, { prefix: '/storage' })
 fastify.register(importExportPlugin, { prefix: '/io' })
 fastify.register(logRouter, { prefix: '/logs' })
+fastify.register(fightRouter, { prefix: '/fight' })
 
 fastify.get('/health', async (request, response) => {
         return response.code(200).send({ message: 'API server is running' });
