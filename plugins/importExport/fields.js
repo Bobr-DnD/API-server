@@ -188,14 +188,6 @@ export const TYPE_FIELDS = {
             row.effects = toNameIdList(doc.effects, ctx.effectsById)
             row.perks = toNameIdList(doc.perks, ctx.perksById)
             row.entities = toNameIdList(doc.entities, ctx.entitiesById)
-            // row.loadouts = doc.loadouts?.length
-            //     ? JSON.stringify(doc.loadouts.map(l => ({
-            //         name: l.name,
-            //         items: toNameIdArray(l.itemsIds, ctx.entitiesById),
-            //         perks: toNameIdArray(l.perksIds, ctx.perksById),
-            //     })))
-            //     : ''
-            // row.loadoutsLimit = stringifyMaybe(doc.loadoutsLimit)
 
             return row
         },
@@ -230,12 +222,6 @@ export const TYPE_FIELDS = {
             effects: resolveNameIdEntries(parseNameIdList(row.effects), ctx.effectsById, ctx.effectsByName, 'effect', errors),
             perks: resolveNameIdEntries(parseNameIdList(row.perks), ctx.perksById, ctx.perksByName, 'perk', errors),
             entities: resolveNameIdEntries(parseNameIdList(row.entities), ctx.entitiesById, ctx.entitiesByName, 'entity', errors),
-            // loadouts: parseJSON(row.loadouts, 'loadouts', errors, []).map((l, i) => ({
-            //     name: requiredString(l.name, `loadouts[${i}].name`, errors),
-            //     itemsIds: resolveNameIdEntries((l.items ?? []).map(parseNameIdEntry), ctx.entitiesById, ctx.entitiesByName, `loadouts[${i}].items`, errors),
-            //     perksIds: resolveNameIdEntries((l.perks ?? []).map(parseNameIdEntry), ctx.perksById, ctx.perksByName, `loadouts[${i}].perks`, errors),
-            // })),
-            // loadoutsLimit: parseJSON(row.loadoutsLimit, 'loadoutsLimit', errors, {}),
         }),
         template: [
             {

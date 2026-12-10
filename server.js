@@ -33,6 +33,14 @@ const fastify = Fastify({
   disableRequestLogging: true
 })
 
+process.on('uncaughtException', (error) => {
+  fastify.log.error(error, 'uncaughtException - continuing, not exiting');
+});
+
+process.on('unhandledRejection', (reason) => {
+  fastify.log.error(reason, 'unhandledRejection - continuing, not exiting');
+});
+
 const corsOrigins = process.env.CORS_ORIGIN_API
   ?.split(',')
   .map(o => o.trim())
