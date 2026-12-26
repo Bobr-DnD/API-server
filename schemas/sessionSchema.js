@@ -6,6 +6,7 @@ import nameType from "../schemasTypes/TypeWithName.schema.js"
 import customField from "../schemasTypes/customField.schema.js";
 import loadoutLimitsSchema from '../schemasTypes/loadoutLimits.schema.js';
 import themeSchema from '../schemasTypes/theme.schema.js';
+import chapterSchema from '../schemasTypes/chapter.schema.js';
 
 const sessionSchema = new mongoose.Schema({
     name: {
@@ -26,6 +27,13 @@ const sessionSchema = new mongoose.Schema({
     loreUpdatedAt: {
         type: Date,
         default: null
+    },
+    // "Записки" - admin-curated chapters with a picture + description each,
+    // array order is display order, enabled gates visibility to players
+    // without losing the chapter (admin can re-enable it later).
+    chapters: {
+        type: [chapterSchema],
+        default: []
     },
     password: {
         type: String,
