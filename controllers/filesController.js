@@ -4,7 +4,7 @@ import { randomUUID } from "crypto";
 import { pipeline } from "node:stream/promises";
 
 const folder = 'images'
-const maxFileSize = 5 * 1024 * 1024;
+const maxFileSize = 10 * 1024 * 1024;
 
 export const uploadFile = async (request, response) => {
 
